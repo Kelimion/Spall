@@ -240,6 +240,7 @@ function odinSetupDefaultImports(wasmMemoryInterface, consoleElement, memory) {
 			trap:  () => { throw new Error() },
 			alert: (ptr, len) => { alert(wasmMemoryInterface.loadString(ptr, len)) },
 			abort: () => { Module.abort() },
+			rand_bytes: (ptr, len) => { crypto.getRandomValues(wasmMemoryInterface.loadBytes(ptr, len)) },
 
 			sqrt:    Math.sqrt,
 			sin:     Math.sin,

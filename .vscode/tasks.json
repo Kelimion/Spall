@@ -19,10 +19,8 @@
                 "isDefault": true
             },
             "type": "shell",
-            "command": "python3",
-            "args": [
-                "build.py"
-            ],
+            "command": "./build.sh",
+            "windows": { "command": ".\\build.bat" },
             "options": {
                 "cwd": "${workspaceFolder}"
             }
@@ -33,9 +31,10 @@
                 "kind": "build"
             },
             "type": "shell",
-            "command": "python",
+            "command": "./build.sh",
+            "windows": { "command": ".\\build.bat" },
             "args": [
-                "build.py", "release"
+                "release"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -44,10 +43,9 @@
         {
             "label": "Launch Server",
             "type": "process",
-            "command": "python",
+            "command": "odin",
             "args": [
-                "-m",
-                "http.server", "8000"
+                "run", "core:http/server", "-out:../http_server"
             ],
             "options": {
                 "cwd": "${workspaceFolder}/build/dist"
